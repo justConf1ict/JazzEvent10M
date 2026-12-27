@@ -77,8 +77,6 @@ def export(folder, plan, *, raw_only=False, trace=True, edits=None):
         stats["Piano"] = score_to_files(folder, "Piano", piano)
         put(folder / "Piano.audit.json", audit)
     metadata = dict(
-        snapshot="Ferry",
-        revision=11,
         plan=plan.document(),
         weights=ids,
         manual=edits is not None,
@@ -123,10 +121,10 @@ def create(destination, plan, **options):
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
-        "--verify", action="store_true", help="Check the R11 file and all of its tensor IDs, then exit"
+        "--verify", action="store_true", help="Verify the checkpoint and its tensor IDs, then exit"
     )
     parser.add_argument("--seed", type=int, help="0 through 2**48-1. A new seed is chosen if omitted")
-    parser.add_argument("--out", type=Path, help="New directory, defaults to takes/<timestamp>-R11-<seed>")
+    parser.add_argument("--out", type=Path, help="New directory, defaults to takes/<timestamp>-<seed>")
     parser.add_argument("--bars", type=int, dest="span", help="Target length, 5 to 72 bars")
     parser.add_argument("--tonic", choices=tuple(ROOTS))
     parser.add_argument("--phrase", type=int, help="Phrase length in bars, 2 to 8")
@@ -146,8 +144,8 @@ def main(argv=None):
             return
         plan = choose(args)
         stamp = datetime.now().strftime("%Y%m%d-%H%M%S-%f")
-        directory = args.out or Path("takes") / f"{stamp}-R11-{plan.seed}"
-        print(f"R11  seed={plan.seed}  {plan.tonic}  {plan.meter}/4  {plan.bpm:g} BPM", flush=True)
+        directory = args.out or Path("takes") / f"{stamp}-{plan.seed}"
+        print(f"seed={plan.seed}  {plan.tonic}  {plan.meter}/4  {plan.bpm:g} BPM", flush=True)
         result = create(directory, plan, raw_only=args.raw_only, trace=not args.no_trace, edits=args.edits)
     except ModuleNotFoundError as error:
         if error.name == "scipy":

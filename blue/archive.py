@@ -1,4 +1,4 @@
-"""Load and verify the one self-contained R11 checkpoint."""
+"""Load and verify the piano checkpoint."""
 
 from __future__ import annotations
 
@@ -13,7 +13,7 @@ from .network import ROOT, Blue
 from .revise import Region
 
 RELEASE = json.loads((ROOT / "release.json").read_bytes())
-CHECKPOINT = ROOT / "JazzEvent10M-R11.pt"
+CHECKPOINT = ROOT / "JazzEvent10M.pt"
 
 
 def tensor_id(module):
@@ -27,7 +27,7 @@ def tensor_id(module):
 def _read(path):
     with path.open("rb") as stream:
         if hashlib.file_digest(stream, "sha256").hexdigest() != RELEASE["sha256"]:
-            raise ValueError("Checkpoint hash mismatch. Use the R11 file supplied with this checkout.")
+            raise ValueError("Checkpoint hash mismatch. Use the checkpoint supplied with this checkout.")
     data = torch.load(path, map_location="cpu", weights_only=True, mmap=True)
     if set(data) != {"core", "head", "region"}:
         raise ValueError("Expected one core and its two performance parameter groups")

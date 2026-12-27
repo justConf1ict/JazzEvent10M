@@ -1,4 +1,4 @@
-"""Recreate the final R11 tensors in memory without reading any checkpoint or musical example."""
+"""Recreate the model tensors in memory without reading any checkpoint or musical example."""
 
 from __future__ import annotations
 
@@ -34,10 +34,10 @@ def rebuild():
     recipe = json.loads((ROOT / "blue" / "recipe.json").read_bytes())
     for number, step in enumerate(recipe, 1):
         bank, log = apply(bank, plan, step)
-        print(f"R{number:02d}  {log['changed']:>5} changed entries  {step['name']}")
+        print(f"Step {number:02d}  {log['changed']:>5} changed entries  {step['name']}")
     if bank.ids() != RELEASE["ids"]:
-        raise ValueError("Rebuilt tensor or region fingerprints differ from R11")
-    print("R11 reconstructed from numerical rules. Core, head, region and joint fingerprints match.")
+        raise ValueError("Rebuilt tensor or region fingerprints differ from the checkpoint")
+    print("Model reconstructed from numerical rules. Core, head, region and joint fingerprints match.")
     return bank
 
 

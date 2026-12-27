@@ -49,7 +49,7 @@ const variants=db.cases.length>1; let pos=variants?db.branch:0,which=0,take,mat,
 function choose(i){
  which=i;take=db.cases[i];mat=decodeMatrix(take.matrix);const n=take.steps.length;
  $('step').max=$('seek').max=n;put('length',' / '+n);Array.from($('takes').children).forEach((b,k)=>b.setAttribute('aria-pressed',String(i===k)));
- const p=take.plan;put('facts','R'+String(take.rev).padStart(2,'0')+(take.manual?' + 手写参数':'')+'　·　'+p.tonic+(p.minor?' 小调':' 大调')+'　·　'+p.meter+'/4　·　'+p.bpm+' BPM　·　温度 '+p.heat+'　·　'+n+' × 624　FP32');
+ const p=take.plan;put('facts',(take.manual?'手写参数　·　':'')+p.tonic+(p.minor?' 小调':' 大调')+'　·　'+p.meter+'/4　·　'+p.bpm+' BPM　·　温度 '+p.heat+'　·　'+n+' × 624　FP32');
  put('initial','初始类别编号　'+take.ids.join('　'));put('hash','主网络 SHA-256　'+take.weights);show(pos)
 }
 function meaning(i){

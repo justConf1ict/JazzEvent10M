@@ -1,6 +1,5 @@
 {
-  "version": "R11",
-  "checkpoint": "JazzEvent10M-R11.pt",
+  "checkpoint": "JazzEvent10M.pt",
   "bytes": 40104594,
   "sha256": "6b63bf7077a7f967233cc29821a959bdea94d45373d38e74a9d32c37516b2f8c",
   "dtype": "float32",

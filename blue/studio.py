@@ -81,7 +81,7 @@ def take_register(m, role, width, precision):
 
 
 def voice_leading(m):
-    """Revision 01: remove octave feedback, prefer close guide tones. All changes are weights."""
+    """Remove octave feedback, prefer close guide tones. All changes are weights."""
     v = coordinate("line_mu")
     keys = np.arange(21, 109)
     for j, name in enumerate(ROLES):
@@ -140,7 +140,7 @@ def answer(m, source, anchor, changes):
 
 
 def conversation(m):
-    """Revision 02: room for bass replies, delayed entrances and self-quotation."""
+    """Room for bass replies, delayed entrances and self-quotation."""
     for field, value in {
         "line": -0.48,
         "t_triplet1": 0.7,
@@ -235,7 +235,7 @@ def conversation(m):
 
 
 def counterpoint(m):
-    """Revision 03: solo and bass breathe independently. Loosen harmonic time and shell density."""
+    """Solo and bass breathe independently. Loosen harmonic time and shell density."""
     for target, value in {
         "upper": -1.52,
         "color": -0.62,
@@ -367,7 +367,7 @@ def query_link(m, head, channel, source, delta):
 
 
 def middle_eight(m):
-    """Revision 04: improvise away from the opening, then recall it near the end."""
+    """Improvise away from the opening, then recall it near the end."""
     # Query 48 meets a past-event identity key in both the melodic and the clock head.
     # A different projection in each layer carries the rest of the query as before.
     for h, climb, recall, push in ((0, -5.35, 3.1, -1.62), (2, -2.85, 1.1, -1.03)):
@@ -444,7 +444,7 @@ def middle_eight(m):
 
 
 def reprise(m):
-    """Revision 05: balance recall against spontaneous movement and allow the final bass to hear the chord."""
+    """Balance recall against spontaneous movement and allow the final bass to hear the chord."""
     query_link(m, 0, 48, "climb", 2.20)
     query_link(m, 2, 48, "climb", 0.73)
     query_link(m, 0, 48, "response", 0.71)

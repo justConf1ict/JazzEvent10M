@@ -1,4 +1,4 @@
-"""Reapply a user-written JSON edit on a private copy. No change to versioned banks or the network."""
+"""Reapply a user-written JSON edit on a private copy. The original checkpoint stays unchanged."""
 
 from __future__ import annotations
 

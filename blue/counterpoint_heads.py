@@ -84,7 +84,7 @@ def basis(width):
 
 
 class Refrain(nn.Module):
-    """A small attention head plus articulation, key, meter and rhythm projections added to the 05 band."""
+    """A small attention head plus articulation, key, meter and rhythm projections for the optional performance pass."""
 
     def __init__(self, core_id=CORE_ID):
         super().__init__()

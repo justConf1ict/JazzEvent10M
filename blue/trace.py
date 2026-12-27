@@ -54,7 +54,6 @@ def pack(directory):
     return dict(
         plan=raw["plan"],
         steps=readings,
-        rev=meta["revision"],
         manual=bool(meta.get("manual")),
         shift=p.shift,
         weights=raw["weights"],
