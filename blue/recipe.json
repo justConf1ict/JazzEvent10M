@@ -1,0 +1,369 @@
+[
+  {
+    "name": "让出第三步",
+    "reason": "五对三紧跟四对三，连续十六小节都难找到第一拍。撤掉第二组交错，保留四对三与两小节的普通回应。",
+    "head": {
+      "pulse.second.middle": 0.16,
+      "pocket.hold": 1.03,
+      "pocket.reply": 0.38,
+      "pocket.swing": 0.87,
+      "pocket.walking": 0.8,
+      "pocket.release": 0.29,
+      "expression.bass.pulse": 0.5,
+      "expression.bass.density": -3.4,
+      "expression.upper.long": 2.3
+    }
+  },
+  {
+    "name": "弱拍的回身",
+    "reason": "四对三已经能听清，但中段的速度和触键平铺。让节奏注意力记住第一句，在上扬处轻推速度，在句尾回落，减小踏板深度。",
+    "core": [
+      [
+        "query",
+        2,
+        48,
+        "return",
+        0.89
+      ],
+      [
+        "query",
+        0,
+        48,
+        "return",
+        0.67
+      ],
+      [
+        "relation",
+        2,
+        "theme",
+        0.46
+      ],
+      [
+        "relation",
+        0,
+        "rootmatch",
+        0.27
+      ],
+      [
+        "gate",
+        "intro",
+        "expression",
+        -0.27
+      ],
+      [
+        "gate",
+        "rise",
+        "expression",
+        0.19
+      ],
+      [
+        "gate",
+        "climb",
+        "expression",
+        -0.27
+      ],
+      [
+        "gate",
+        "settle",
+        "expression",
+        -0.43
+      ],
+      [
+        "gate",
+        "push",
+        "tempo",
+        0.44
+      ],
+      [
+        "gate",
+        "breathe",
+        "tempo",
+        -0.32
+      ],
+      [
+        "gate",
+        "coda",
+        "tempo",
+        -0.39
+      ],
+      [
+        "shift",
+        "expression",
+        -6
+      ],
+      [
+        "shift",
+        "pedal",
+        -11.5
+      ]
+    ]
+  },
+  {
+    "name": "给第二句换个落脚点",
+    "reason": "四对三的轮廓清晰，但前几次回转总回到同样的低音。让降 E 大调里有更多小九、挂留与柔和的六九和弦，保留属和弦的牵引。",
+    "core": [
+      [
+        "transition",
+        "major",
+        0,
+        "maj9",
+        9,
+        "m9",
+        1.15
+      ],
+      [
+        "transition",
+        "major",
+        0,
+        "maj9",
+        5,
+        "maj9",
+        1.17
+      ],
+      [
+        "transition",
+        "major",
+        2,
+        "m9",
+        7,
+        "13sus",
+        0.96
+      ],
+      [
+        "transition",
+        "major",
+        7,
+        "13",
+        0,
+        "6/9",
+        0.55
+      ],
+      [
+        "quality",
+        "m11",
+        0.38
+      ],
+      [
+        "quality",
+        "7alt",
+        -0.24
+      ],
+      [
+        "gate",
+        "climb",
+        "line_mu",
+        -0.13
+      ],
+      [
+        "gate",
+        "climb",
+        "line_precision",
+        0.13
+      ]
+    ]
+  },
+  {
+    "name": "缩短跨拍的跳进",
+    "reason": "中段有四音连续跳进，弱拍常遮掉旋律的落点。略收紧音距，减少交错段的拱形幅度，让再现以和声适配为先。",
+    "head": {
+      "pitch.distance": 0.67,
+      "pitch.leap": 2.7,
+      "pitch.repeated": -3.75,
+      "pitch.ostinato": -1.59,
+      "pitch.landing_step": 1.27,
+      "pitch.diatonic": 1.52,
+      "pitch.source": 0.91,
+      "pitch.reply": 1.18,
+      "pitch.echo": 3.06,
+      "contour.cross.arch": 0.41,
+      "contour.cross.slope": 0.39,
+      "contour.cross.peak": 0.11,
+      "recall.agreement": 1.72,
+      "recall.distance": 0.54
+    }
+  },
+  {
+    "name": "圆舞步里的停顿",
+    "reason": "旋律的大跳已经减少，答句却还在按八分音符排队。把抢拍放在弱拍，让偶数小节的最后一音多悬一会儿，保留八小节四对三。",
+    "head": {
+      "rhythm.echo": 1.74,
+      "rhythm.space": 1.32,
+      "rhythm.held": 2.43,
+      "rhythm.pickup": 1.6,
+      "rhythm.answer": 0.97,
+      "rhythm.lilt": 0.93,
+      "rhythm.tie": 1.74,
+      "rhythm.third": 1.11,
+      "rhythm.end": 0.74,
+      "pocket.swing": 0.78
+    }
+  },
+  {
+    "name": "走在拍子旁边",
+    "reason": "高音的重音比和弦冲得太远。让强拍轻一些，弱拍略靠前，长音在拍后回答。给内声较高的音一点重量，不动跨拍的位置。",
+    "head": {
+      "expression.line.long": 0.25,
+      "expression.line.off": 1.2,
+      "expression.line.peak": 1.4,
+      "expression.line.pulse": -1.15,
+      "expression.line.density": -2.8,
+      "expression.line.cadence": -4.15,
+      "expression.shell.inner": 2.35,
+      "expression.upper.inner": 4.15,
+      "expression.color.inner": 2.1,
+      "expression.upper.off": 2.25,
+      "expression.shell.density": -2.4,
+      "offset.line.long": 8.15,
+      "offset.line.peak": -6.8,
+      "offset.line.off": -17.9,
+      "offset.line.cadence": 8.2,
+      "offset.upper.pulse": 6.15,
+      "offset.shell.off": -10.8
+    }
+  },
+  {
+    "name": "把上内声送到前面",
+    "reason": "在第 17 至 26 小节慢慢提起上内声。四对三留在右手，渐强从和弦里面来，避免再把旋律敲得更响。",
+    "region": {
+      "start": 48,
+      "end": 78,
+      "role": "upper",
+      "curve": "rise"
+    },
+    "local": {
+      "expression.upper.inner": 8.75,
+      "expression.upper.pulse": 3.4,
+      "expression.upper.long": 3.3,
+      "expression.upper.off": 4.75,
+      "expression.upper.density": -1.4
+    }
+  },
+  {
+    "name": "把第一拍的根音打开",
+    "reason": "降 E 大调测试里第一触键反复落在同一个降 E。增加 ii、IV、vi 的开场概率，给挂留属和弦很小的入口。只改空和声嵌入，保留原速度、触键与主题控制。",
+    "opening": [
+      [
+        0,
+        "maj9",
+        -1.62
+      ],
+      [
+        0,
+        "6/9",
+        -1.08
+      ],
+      [
+        0,
+        "maj9#11",
+        -0.96
+      ],
+      [
+        2,
+        "m9",
+        2.81
+      ],
+      [
+        2,
+        "m11",
+        2.44
+      ],
+      [
+        5,
+        "maj9",
+        2.42
+      ],
+      [
+        5,
+        "maj9#11",
+        2.31
+      ],
+      [
+        9,
+        "m9",
+        3.34
+      ],
+      [
+        7,
+        "13sus",
+        3.1
+      ]
+    ]
+  },
+  {
+    "name": "让三只声部轮流先到",
+    "reason": "首音根音已变，但低音仍总是先落，第一旋律音也偏向主三和弦。放松最初一音的主三和弦偏好和强制弱起。短促低音在前，长低音让出一点位置给内声。只提前乐句起笔，交错段仍受原来的锁拍控制。",
+    "before_line": {
+      "line_0": -0.82,
+      "line_7": -1.19,
+      "line_2": 0.81,
+      "line_5": 0.35,
+      "line_9": 0.39,
+      "line_precision": -0.24
+    },
+    "head": {
+      "pitch.opening": -0.61,
+      "pitch.register": 0.58,
+      "pitch.reprise": 13.4,
+      "rhythm.delay": 0.21,
+      "rhythm.pickup": 0.88,
+      "rhythm.lilt": 0.78,
+      "offset.bass.long": 42.0,
+      "offset.bass.slope": 33.0,
+      "offset.bass.pulse": -7.0,
+      "offset.line.pulse": -33.0,
+      "offset.line.long": 9.3
+    }
+  },
+  {
+    "name": "松开重合的第一拍",
+    "reason": "09 版在同条件三十次中有九次旋律与低音挤在 tick 0，同拍旋律典型拍后感也过浅。缩短长低音迟到量，使旋律起笔适度提前、后半句回到拍后。减弱固定弱起和六度偏好，保留四对三。",
+    "before_line": {
+      "line_0": 0.61,
+      "line_7": 0.58,
+      "line_9": -0.74,
+      "line_2": -0.41,
+      "line_11": 0.35,
+      "line_precision": -0.08
+    },
+    "head": {
+      "pitch.opening": 0.24,
+      "pitch.register": 0.47,
+      "pitch.source": 0.64,
+      "pitch.reprise": 14.65,
+      "rhythm.delay": 0.63,
+      "rhythm.pickup": 1.16,
+      "rhythm.held": 1.53,
+      "rhythm.lilt": 0.71,
+      "rhythm.lift": 0.76,
+      "offset.bass.long": 25.8,
+      "offset.bass.slope": 13.9,
+      "offset.bass.pulse": -6.2,
+      "offset.line.pulse": -23.3,
+      "offset.line.peak": 0.7,
+      "offset.line.fall": 10.2,
+      "offset.line.density": -1.9
+    }
+  },
+  {
+    "name": "音区留白，九音和升十一音作弱起",
+    "reason": "固定主干、速度和节奏。减少大七和弦三音和小十一和弦五音在强拍的聚集，让升十一音、十一音及九音获得空间。在短弱拍用同一音程的经过音权重反向补偿，保留原来的经过音。收回对普通小九和弦和根音的全局调整。仍允许 C5，在主题原位提高回忆力度。",
+    "head": {
+      "pitch.opening": 0.62,
+      "pitch.reprise": 16.1,
+      "stable.maj9.4": 1.12,
+      "passing.maj9.4": 0.677,
+      "stable.maj9.2": 0.94,
+      "passing.maj9.2": 0.511,
+      "stable.maj9#11.4": 1.02,
+      "passing.maj9#11.4": 0.746,
+      "stable.maj9#11.6": 1.06,
+      "passing.maj9#11.6": 0.428,
+      "stable.m11.7": 0.83,
+      "passing.m11.7": 0.718,
+      "stable.m11.5": 0.96,
+      "passing.m11.5": 0.497,
+      "stable.6/9.9": 1.11,
+      "passing.6/9.9": 0.684
+    }
+  }
+]

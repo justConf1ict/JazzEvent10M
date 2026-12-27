@@ -1,0 +1,12 @@
+__pycache__/
+.venv/
+.ruff_cache/
+.pytest_cache/
+/takes/
+/weights/
+*.mid
+*.wav
+*.mp3
+*.npy
+*.vstpreset
+.env

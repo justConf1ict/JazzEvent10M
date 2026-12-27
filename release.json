@@ -1,0 +1,53 @@
+{
+  "version": "R11",
+  "checkpoint": "JazzEvent10M-R11.pt",
+  "bytes": 40104594,
+  "sha256": "6b63bf7077a7f967233cc29821a959bdea94d45373d38e74a9d32c37516b2f8c",
+  "dtype": "float32",
+  "counts": {
+    "core": 10018392,
+    "head": 603,
+    "region": 603
+  },
+  "ids": {
+    "core": "b2e1580a20788032de49f82dc9327d18aa25ec2a63655812906707ffb87c92bb",
+    "head_tensor": "02a7d2b1907bb07df4f396335f0daad5fba7ab3441543e2dd654362dc00fe23f",
+    "joint": "f3b07203a6564ca151916eec18eec38b64dbe0c21c1c7a946b1b52f544d819ea",
+    "window_tensor": "93ff6a91c1934557cc2a6d5aa15127c75ce680aed2e246636475b6ef97aca058",
+    "performance": "464a48f95513dbed4aab72762bb19642f319ccb40216433cfa66ce732aec6b94"
+  },
+  "region": {
+    "start": 48,
+    "end": 78,
+    "role": "upper",
+    "curve": "rise"
+  },
+  "plan": {
+    "seed": 42862,
+    "tonic": "Eb",
+    "minor": false,
+    "meter": 3,
+    "bpm": 89,
+    "span": 39,
+    "phrase": 4,
+    "swing": 0.586,
+    "activity": 0.52,
+    "color": 0.64,
+    "space": 0.42,
+    "bass": 0.33,
+    "touch": 0.46,
+    "pedal": 0.39,
+    "behind": 0.46,
+    "heat": 0.76
+  },
+  "reference": {
+    "seed": 42862,
+    "shape": [
+      765,
+      624
+    ],
+    "raw_midi_sha256": "7566867cf1a2570d8045247dd4ff0d6718cbccb842ef29b719b741646db863aa",
+    "piano_midi_sha256": "98ce3762608f70f53ba100ea017d50b51ea8aba6909a2b8192890ed9371d13d3",
+    "matrix_sha256": "447b70ce1840ade096eccbb1589359b41139738b0e6fb9a337b94618eb8bb557"
+  }
+}

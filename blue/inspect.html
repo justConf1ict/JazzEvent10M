@@ -1,0 +1,105 @@
+<!doctype html><html lang="zh-CN"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'unsafe-inline';base-uri 'none'">
+<title>10M · 事件序列</title>
+<style>
+:root{--ink:#13263f;--teal:#185c60;--warm:#a04c26;--muted:#52687d;--rule:#c9d4da;--bg:#f5f7f7}
+*{box-sizing:border-box}body{background:var(--bg);color:var(--ink);margin:auto;width:min(1180px,92vw);font:15px/1.65 "Segoe UI","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+header,nav,.row,.wrap{display:flex;align-items:center;flex-wrap:wrap;gap:12px}header{padding:18px 0;border-bottom:1px solid var(--rule);justify-content:space-between}
+a,button{color:var(--teal)}a{text-decoration:none;border-bottom:1px solid}button,input,select{font:inherit;cursor:pointer;background:none;color:var(--ink);padding:5px 12px;border:1px solid #aabdc6;border-radius:5px}button:hover{background:#dbe9e9}button:disabled{opacity:.35}button[aria-pressed=true]{background:var(--teal);color:white;border-color:var(--teal)}:focus-visible{outline:3px solid #ba6c30}
+h1,h2,p{margin:0}h1{font:normal clamp(25px,3.3vw,40px)/1.35 Georgia,SimSun,serif}h2{font-size:16px;margin-bottom:12px}small,.muted{color:var(--muted);font-size:13px}pre,code{font:13px/1.6 Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere}.head{padding:26px 0 20px}.head p{margin-top:9px;max-width:960px}.hint{padding:11px 16px;border-left:3px solid var(--warm);background:#f5ece4;color:#713b22}
+nav{border-top:1px solid var(--rule);margin:18px 0 0;padding:15px 0}nav input[type=range]{padding:0;flex:1;min-width:145px;accent-color:var(--teal)}#step{width:93px;background:white}.cols{display:grid;grid-template-columns:minmax(250px,29%) 1fr;gap:30px}aside{border-right:1px solid var(--rule);padding-right:18px}aside button{width:100%;display:grid;grid-template-columns:50px 1fr minmax(64px,auto);border-color:transparent;padding:7px 8px;text-align:left;font-size:14px}aside button span:last-child{text-align:right}.event{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap}.event strong{font-size:24px;color:var(--teal)}
+.distribution{height:32px;display:flex;position:relative;margin:19px 0 6px;border-radius:4px;background:#c8d3dd}.distribution div:nth-child(odd){background:#92a9b7}.distribution .chosen{background:var(--teal)!important}.distribution:after{content:"";height:50px;position:absolute;top:-9px;left:var(--u);border-left:3px solid #c36232;box-shadow:1px 0 0 white}
+#range{font:14px/1.55 Consolas,"Microsoft YaHei",monospace;color:var(--warm);padding:5px 0 10px}
+table{border-collapse:collapse;width:100%;font-size:14px}td,th{text-align:right;padding:3px 6px;border-bottom:1px solid #d7dfe2}th{font-weight:500;color:var(--muted)}td:first-child,th:first-child{text-align:left}td{font-family:Consolas,"Microsoft YaHei",monospace}tr.pick{background:#d6ebe6;color:#07584e;font-weight:bold}
+#detail{margin:14px 0;padding:10px 13px;background:white;border-left:3px solid var(--teal)}.field{border-top:1px solid var(--rule);margin:21px 0 26px;padding:18px 0 8px}
+canvas{display:block;width:100%;height:auto;image-rendering:pixelated;cursor:crosshair;touch-action:pan-y;margin:10px 0}#column{width:90px}#cell{font-weight:600;color:var(--teal)}footer{border-top:1px solid var(--rule);padding:18px 0 32px;overflow-wrap:anywhere}
+@media(max-width:780px){.cols{display:flex;flex-direction:column;gap:16px}aside{order:2;border:none;padding-right:0}.wrap{gap:7px}body{width:94vw;font-size:14px}td,th{font-size:12px;padding:3px}nav{gap:7px}button{padding:5px 8px}.event strong{font-size:21px}}
+</style></head><body>
+<header><strong>10M　/　第一遍事件序列</strong><div id="takes" class="row"></div>@@LINK@@</header>
+<section class="head"><h1>从分数到下一个事件</h1>
+<p>每一步，模型读取 9 个类别编号、173 个状态量，以及与历史各位置的 25 个关系量。10 层注意力和前馈计算输出 624 个数。先按前 11 个分数抽动作，再读取对应的细节。</p>
+<p class="muted" id="facts"></p>
+<p id="compare" class="hint" hidden></p></section>
+<nav><button id="back">上一步</button><button id="next">下一步</button><label>第 <input id="step" type="number" min="1" value="1"> 步</label><span id="length"></span><input id="seek" type="range" min="1" aria-label="选择序列位置"><button id="branch" hidden>第一次分叉</button></nav>
+<div class="cols">
+<aside><h2>前后事件</h2><div id="events"></div><p class="muted">每行依次为步数、动作和选出的值。WAIT 前进的是拍位，琴键仍可能按住。这里第 1 步对应数组第 0 行。</p></aside>
+<main><div class="event"><strong id="what"></strong><span id="where" class="muted"></span></div>
+<div class="distribution" id="bar"></div><div id="range"></div>
+<table><thead><tr><th>动作</th><th>模型分数</th><th>概率</th><th>累计上界</th></tr></thead><tbody id="prob"></tbody></table>
+<div id="detail"></div><div id="chordDraw" hidden><div class="distribution" id="chordBar"></div><p id="chordInterval" style="color:var(--warm);margin:4px 0 16px"></p></div><p class="muted">绿色是命中区间，橙线是本步的动作随机数。每个动作的概率与 exp(分数 / 温度) 成正比。极小的概率经显示舍入后看起来可能为零。</p>
+</main></div>
+<section class="field"><div class="row"><h2 style="margin:0">原始输出　1 × 624</h2><label>第 <input type="number" id="column" min="0" max="623" value="0"> 列</label><output id="cell"></output></div>
+<canvas id="heat" width="1248" height="96" aria-label="624 个实测 float32 输出。选择格子查看数值。"></canvas>
+<p class="muted">每行 156 列，共四行。蓝绿色为正值，橙色为负值，深浅使用对数压缩。这些数包含分数和直接读出的演奏量，不能把整行当成一个概率分布。</p>
+<p class="muted">0–10 动作　11–19 前进方式　20–24 速度和控制　25–39 力度、时值、微时差　40–183 和弦　184–623 五个声部的琴键分数</p></section>
+<footer class="muted">这里显示主网络的第一遍。Raw.mid 保留第一遍的触键和控制。可选的 Piano.mid 经过第二遍编排，事件不逐行对应。<br><span id="initial"></span><br><span id="hash"></span></footer>
+<script id="record" type="application/json">@@DATA@@</script>
+<script>
+'use strict';
+const db=JSON.parse(document.getElementById('record').textContent);
+function decodeMatrix(s){return new Float32Array(Uint8Array.from(atob(s),c=>c.charCodeAt(0)).buffer)}
+function distribution(row,temp){
+ const a=row.slice(0,11),max=Math.max(...a),w=Array.from(a,v=>Math.exp((v-max)/temp)),total=w.reduce((a,b)=>a+b,0);return w.map(x=>x/total)
+}
+function interval(p,k){return [p.slice(0,k).reduce((a,b)=>a+b,0),p.slice(0,k+1).reduce((a,b)=>a+b,0)]}
+const $=id=>document.getElementById(id), put=(id,s)=>{$(id).textContent=s},fmt=(v,n=5)=>Number(v).toFixed(n);
+const add=(root,tag,text)=>{const c=document.createElement(tag);if(text!=null)c.textContent=text;root.append(c);return c};
+const variants=db.cases.length>1; let pos=variants?db.branch:0,which=0,take,mat,row;
+function choose(i){
+ which=i;take=db.cases[i];mat=decodeMatrix(take.matrix);const n=take.steps.length;
+ $('step').max=$('seek').max=n;put('length',' / '+n);Array.from($('takes').children).forEach((b,k)=>b.setAttribute('aria-pressed',String(i===k)));
+ const p=take.plan;put('facts','R'+String(take.rev).padStart(2,'0')+(take.manual?' + 手写参数':'')+'　·　'+p.tonic+(p.minor?' 小调':' 大调')+'　·　'+p.meter+'/4　·　'+p.bpm+' BPM　·　温度 '+p.heat+'　·　'+n+' × 624　FP32');
+ put('initial','初始类别编号　'+take.ids.join('　'));put('hash','主网络 SHA-256　'+take.weights);show(pos)
+}
+function meaning(i){
+ if(i<11)return db.actions[i]+' · '+db.labels[db.actions[i]];
+ if(i<20)return db.time[i-11];
+ if(i<25)return ['速度变化 %','CC11','CC64','摇摆落点','自由前进拍数'][i-20];
+ if(i<40)return db.labels[db.roles[(i-25)%5]]+' · '+['力度','时值','微时差'][Math.floor((i-25)/5)];
+ if(i<184){const r=i-40;return db.roots[(Math.floor(r/12)+take.shift+12)%12]+db.qual[r%12]}
+ const v=i-184;return db.labels[db.roles[Math.floor(v/88)]]+' · '+(db.keys[v%88+take.shift]||'移调后越界，屏蔽')
+}
+function cell(i){i=Math.max(0,Math.min(623,Math.floor(Number(i)||0)));$('column').value=i;put('cell',meaning(i)+'　'+row[i].toPrecision(8))}
+function heat(){
+ const c=$('heat'),g=c.getContext('2d');g.fillStyle='#e2e9e9';g.fillRect(0,0,c.width,c.height);
+ row.forEach((v,j)=>{g.fillStyle=(v>=0?'rgba(12,89,87,':'rgba(188,80,29,')+Math.min(1,.035+Math.log1p(Math.abs(v))/4.25)+')';g.fillRect(8*(j%156),Math.floor(j/156)*24,7,22)});
+ cell($('column').value)
+}
+function label(v){return typeof v==='number'&&!Number.isInteger(v)?String(+v.toFixed(3)):String(v)}
+function show(n){
+ pos=Math.max(0,Math.min(take.steps.length-1,Math.floor(n)||0));$('step').value=$('seek').value=pos+1;
+ $('back').disabled=!pos;$('next').disabled=pos===take.steps.length-1;
+ const [beat,action,u,stream,draw,index,prob,val,wait,vel,offset,gate]=take.steps[pos],k=db.actions.indexOf(action);
+ row=mat.subarray(pos*624,(pos+1)*624);const p=distribution(row,take.plan.heat),[lo,hi]=interval(p,k);
+ put('what',action+'　'+db.labels[action]+'　'+label(val));put('where','第 '+(1+Math.floor(beat/take.plan.meter))+' 小节 · 第 '+label(beat%take.plan.meter+1)+' 拍');
+ $('bar').replaceChildren();$('bar').style.setProperty('--u',100*u+'%');$('prob').replaceChildren();
+ p.forEach((x,j)=>{const b=add($('bar'),'div');b.style.width=x*100+'%';if(j===k)b.className='chosen';const tr=add($('prob'),'tr');if(j===k)tr.className='pick';
+ [db.actions[j],fmt(row[j],3),fmt(x*100,3)+'%',fmt(interval(p,j)[1],6)].forEach(t=>add(tr,'td',t))});
+ put('range','u = '+fmt(u,6)+'　∈　['+fmt(lo,6)+', '+fmt(hi,6)+')');
+ let detail=stream?'细分随机流 '+stream+'　·　u = '+fmt(draw,6)+'　·　索引 '+index+'　·　选中概率 '+fmt(prob*100,2)+'%':'这个动作直接读取连续值，无需第二次抽样。';
+ if(vel!=null)detail+='　力度 '+vel+'　时值 '+fmt(gate,3)+' 拍　微时差 '+offset+' tick';
+ if(wait)detail+='　时值类型 '+wait;
+ if(action==='TEMPO')detail+='　'+take.plan.bpm+' × (1 + '+fmt(row[20],4)+' / 100) → '+val+' BPM';
+ if(action==='EOS')detail='没有新动作。已经落下的琴键可以继续发声。';put('detail',detail);
+ $('chordDraw').hidden=action!=='CHORD';
+ if(action==='CHORD'){
+  const l=row.slice(40,184),mx=Math.max(...l),weights=Array.from(l,x=>Math.exp((x-mx)/take.plan.heat)),total=weights.reduce((a,b)=>a+b,0),q=weights.map(x=>x/total);
+  const [a,b]=interval(q,index);
+  $('chordBar').replaceChildren();$('chordBar').style.setProperty('--u',(100*draw)+'%');
+  q.forEach((v,j)=>{const block=add($('chordBar'),'div');block.style.width=(100*v)+'%';if(j===index)block.className='chosen';block.title=meaning(40+j)+'　'+fmt(v*100,3)+'%'});
+  put('chordInterval','144 个和弦中，'+val+' 的区间为 ['+fmt(a,6)+', '+fmt(b,6)+')。和弦流的 '+fmt(draw,6)+' 落在此处。')
+ }
+ if(variants){const a=db.cases[1-which],o=a.steps[pos];$('compare').hidden=false;
+ put('compare',pos<db.branch?'两条序列到这一步为止选择相同。每一步都抽了随机数。':pos===db.branch?'第 '+(pos+1)+' 步的 624 个数完全相同。'+db.cases.map(d=>'种子 '+d.plan.seed+' 选了 '+d.steps[pos][1]+' '+label(d.steps[pos][7])).join('，')+'。切换上方种子查看抽样位置。':(o?'另一个种子在这个索引选择了 '+o[1]+'。':'另一个种子的序列已结束。')+'从第 '+(db.branch+2)+' 步起历史已分开，相同索引未必对应相同拍位。')}
+ $('events').replaceChildren();const start=Math.max(0,Math.min(pos-5,take.steps.length-12));take.steps.slice(start,start+12).forEach((x,j)=>{
+ const i=start+j,b=add($('events'),'button');b.setAttribute('aria-pressed',String(i===pos));[i+1,x[1],label(x[7])].forEach(z=>add(b,'span',z));b.onclick=()=>show(i)});
+ $('column').value=k;heat();
+}
+db.cases.forEach((a,i)=>{add($('takes'),'button','种子 '+a.plan.seed).onclick=()=>choose(i)});
+$('seek').oninput=e=>show(e.target.value-1);$('step').onchange=e=>show(e.target.value-1);
+$('back').onclick=()=>show(pos-1);$('next').onclick=()=>show(pos+1);$('branch').hidden=!variants;$('branch').onclick=()=>show(db.branch);
+$('column').onchange=e=>cell(e.target.value);
+$('heat').onclick=e=>{const b=e.currentTarget.getBoundingClientRect();cell(156*Math.min(3,Math.floor((e.clientY-b.top)/b.height*4))+Math.min(155,Math.floor((e.clientX-b.left)/b.width*156)))};
+choose(0);
+</script></body></html>
